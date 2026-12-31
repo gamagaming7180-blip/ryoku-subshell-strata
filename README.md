@@ -1,17 +1,39 @@
 # Strata
 
-An adaptive 4-edge slide rail, visual settings studio, and keyboard launcher for Ryoku Hyperion, written in Quickshell.
+A Quickshell subshell for Ryoku. Docks on any screen edge (top, bottom, left, right) and stays out of the way until you open the tray, media pane, or settings.
 
-## What it does
+![Strata preview](preview.webp)
 
-- **4-Edge Adaptive Slide Rail**: Docks cleanly on the **Left, Right, Top, or Bottom** screen edge. Adapts workspace switching (`01`, `1`, Kanji, Roman, or Dots), frameless clock typography, compact battery capsule, inline media progress with hover peek, concave docked fillets, and optional edge-reveal auto-hide to any orientation.
-- **Unfolding Tray**: Slides out directly from whichever edge the rail sits on for **Overview** (clickable session Daybar timeline, 25-minute Focus Sprint, and 6-slot Specimen Disc quick controls) and **Media** (full-bleed cover art, 36-bar waveform scrubber, multi-player MPRIS switcher, and Audio Console).
-- **Settings Studio & Launcher**: Lazy-loaded settings window with `Ctrl+F` search, live desktop preview, **Ryoku Live** wallpaper sync, six built-in palettes, distro or custom SVG/PNG logos, an optional 4-corner Stage Clock, `qs ipc call strata ...` hooks, and the Strata Shutter launcher.
+## What's in here
 
-## How you use it
+- **Bar** (`StrataVerticalBar.qml`, `StrataHorizontalBar.qml`): Separate static-anchor `PanelWindow`s swapped by `Main.qml` depending on the active edge. Includes workspaces, clock, and battery. Optional auto-hide.
+- **Tray & Media** (`StrataTrayCard.qml`, `StrataOverview.qml`, `StrataMedia.qml`): Lazily loaded so idle memory stays flat. Session timeline, quick controls, MPRIS player switching, and audio sliders.
+- **Settings** (`StrataSettingsApp.qml`): Layout, edge selection, palettes, and custom logo options with `Ctrl+F` search.
+- **Launcher** (`qml/components/launcher/strata-launcher/`): App launcher matching the bar styling.
 
-Enable **Strata** in **Ryoku Settings -> Desktop -> Subshells**. Open **Strata Settings** from the gear icon to flip the rail to any edge, scroll workspaces or volume directly on the bar, or bind `qs ipc call strata setEdge ...` to compositor shortcuts.
+## Layout
 
-## Why install it
-
-Strata keeps heavy panes lazily loaded (`0%` idle telemetry polling), runs on Hyprland, Niri, and Umbriel, and adapts to light mode, dark mode, all four edges, and all four Ryoku styles.
+```text
+item.toml
+manifest.json
+data/
+  KEYBINDINGS.md
+  keybindings.json
+  presets/strata-default.json
+qml/
+  components/bar/strata/
+    Main.qml
+    StrataVerticalBar.qml
+    StrataHorizontalBar.qml
+    StrataTrayCard.qml
+    StrataOverview.qml
+    StrataMedia.qml
+    StrataMediaPeek.qml
+    StrataSettingsApp.qml
+    StrataConfig.qml
+    StrataStyle.qml
+    ...
+  components/launcher/strata-launcher/
+  shared/
+tests/
+  preview.qml
