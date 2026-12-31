@@ -37,3 +37,4 @@ qml/
   shared/
 tests/
   preview.qml
+aether i see you
