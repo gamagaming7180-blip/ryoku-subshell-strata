@@ -38,3 +38,12 @@ qml/
 tests/
   preview.qml
 aether i see you
+
+## What it does
+Strata is a 4-edge adaptive Quickshell subshell for Ryoku (left, right, top, bottom) with an unfolding overview/media tray, a matching app launcher, a session/power menu, and a built-in Settings Studio.
+
+## How you use it
+Switch edges and customize layout, theme, and custom logo options inside the built-in Settings Studio (saved to `~/.config/ryoku/strata.json`). Use the rail to open the overview tray, media/sound deck, app launcher, or session/power menu.
+
+## Why install it
+It gives Ryoku a cohesive, high-contrast adaptive bar and launcher experience that works on any screen edge without manual QML edits.
